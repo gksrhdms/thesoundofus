@@ -322,6 +322,222 @@ main {
   padding-bottom: 10px;
 }
 
+/* ── 매거진형 인터뷰 (인스타그램 게시물 구성을 세로로 옮긴 것) ── */
+
+main.mag {
+  max-width: 1000px;
+}
+
+.mag .interview-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.mag img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mag-header {
+  padding-bottom: 0;
+  margin-bottom: 120px;
+}
+
+.mag .interview-info {
+  font-size: 12px;
+}
+
+.mag .mag-header h1 img.mag-title {
+  width: 220px;
+  margin: 0 0 20px -6px;
+}
+
+.mag-text {
+  font-size: 13px;
+  line-height: 2.15;
+  letter-spacing: 0.06em;
+  max-width: 540px;
+  margin-bottom: 56px;
+  word-break: keep-all;
+}
+
+.spread {
+  margin-bottom: 120px;
+}
+
+/* Frame 2: 스케치 | 원단 */
+.spread-work {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 72px;
+  margin-bottom: 4px;
+}
+
+/* Frame 3: 빈 칸 | 여행 사진 / 드레스 | 글 */
+.spread-split {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  column-gap: 20px;
+}
+
+.spread-split .split-photo {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.spread-split .split-dress {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 4px;
+}
+
+.spread-split .split-text {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 28px 0 0 20px;
+}
+
+/* Frame 4: 노란 벽 | 셀카 · 전시장 | 카페 */
+.spread-daily {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 0.95fr;
+  grid-template-rows: 1.78fr 1fr;
+  aspect-ratio: 1080 / 663;
+}
+
+.mag .spread-daily img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.spread-daily .d-wall    { grid-column: 1; grid-row: 1 / 3; }
+.spread-daily .d-selfie  { grid-column: 2; grid-row: 1; }
+.spread-daily .d-gallery { grid-column: 2; grid-row: 2; }
+.mag .spread-daily .d-cafe {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  align-self: end;
+  height: 64%;
+}
+
+/* Frame 5 */
+.mag .mag-collision {
+  margin: 40px 0 140px;
+}
+
+/* Frame 7–8 */
+.mag .mag-albums {
+  margin: 16px 0 72px;
+}
+
+/* Frame 10–11 */
+.sudoku-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin: 24px 0 140px;
+}
+
+.sudoku {
+  border-collapse: collapse;
+  font-family: Verdana, 'Malgun Gothic', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.sudoku td {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #b5b5b5;
+  text-align: center;
+  padding: 0;
+}
+
+.sudoku tr:nth-child(3n + 1) td { border-top: 2px solid var(--text); }
+.sudoku tr:last-child td        { border-bottom: 2px solid var(--text); }
+.sudoku td:nth-child(3n + 1)    { border-left: 2px solid var(--text); }
+.sudoku td:last-child           { border-right: 2px solid var(--text); }
+
+.sudoku input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font: inherit;
+  color: #2f6b3f;
+  caret-color: #82be50;
+  outline: none;
+}
+
+.sudoku input:focus {
+  background: rgba(130, 190, 80, 0.15);
+}
+
+.sudoku-done {
+  font-size: 13px;
+  margin-top: 16px;
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+
+.sudoku-done.show {
+  opacity: 1;
+}
+
+/* Frame 12–13: 옆으로 넘기는 사진 띠 */
+.mag-strip {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  margin-right: calc(-1 * var(--side-padding));
+}
+
+.mag-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.mag .mag-strip img {
+  height: 420px;
+  width: auto;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+.strip-hint {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 10px 0 160px;
+}
+
+/* Frame 14 */
+.mag-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 120px;
+}
+
+.mag .mag-end img {
+  width: 43%;
+}
+
+.mag-credit {
+  font-size: 13px;
+  color: #555;
+  margin-top: 120px;
+  letter-spacing: 0.04em;
+}
+
+.mag-credit a {
+  color: inherit;
+  text-decoration: none;
+}
+
 
 /* ── 반응형 ── */
 
@@ -336,5 +552,55 @@ main {
 
   .interview-list .meta {
     display: none;
+  }
+
+  .mag .interview-left {
+    display: none;
+  }
+
+  .mag-header {
+    margin-bottom: 72px;
+  }
+
+  .spread {
+    margin-bottom: 72px;
+  }
+
+  .spread-split {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 0;
+  }
+
+  .spread-split .split-photo {
+    grid-column: 1 / 3;
+  }
+
+  .spread-split .split-dress {
+    width: 100%;
+  }
+
+  .spread-split .split-text {
+    margin: 16px 0 0 14px;
+  }
+
+  .mag .mag-collision {
+    margin: 24px 0 80px;
+  }
+
+  .sudoku td {
+    width: calc((100vw - 48px) / 9);
+    height: calc((100vw - 48px) / 9);
+  }
+
+  .mag .mag-strip img {
+    height: 260px;
+  }
+
+  .mag .mag-end img {
+    width: 72%;
+  }
+
+  .mag-credit {
+    margin-top: 72px;
   }
 }
