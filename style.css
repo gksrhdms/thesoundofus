@@ -12,7 +12,7 @@
   --muted: #999999;
   --max-width: 640px;
   --side-padding: 20px;
-  font-family: 'Director', 'ShinMyungjo', serif;
+  font-family: 'Noto Serif KR', serif;
 }
 
 html {
@@ -23,7 +23,7 @@ html {
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: 'Director', 'ShinMyungjo', serif;
+  font-family: 'Noto Serif KR', serif;
   font-weight: 500;
   line-height: 17px;
   padding: 0 var(--side-padding);
@@ -260,7 +260,7 @@ main {
   line-height: 1.8;
   color: var(--text);
   white-space: nowrap;
-  font-family: 'Director', serif;
+  font-family: 'Noto Serif KR', serif;
 }
 
 .code-block {
