@@ -539,6 +539,95 @@ main.mag {
 }
 
 
+/* ── 메뉴 버튼 (모바일에서만 보임) ── */
+
+.menu-toggle {
+  display: none;
+  position: fixed;
+  top: 14px;
+  right: 10px;
+  z-index: 10001;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-toggle span {
+  position: absolute;
+  left: 11px;
+  width: 18px;
+  height: 1px;
+  background: var(--text);
+  transition: transform 0.3s ease, top 0.3s ease;
+}
+
+.menu-toggle span:nth-child(1) { top: 16px; }
+.menu-toggle span:nth-child(2) { top: 23px; }
+
+.menu-open .menu-toggle span:nth-child(1) { top: 19.5px; transform: rotate(45deg); }
+.menu-open .menu-toggle span:nth-child(2) { top: 19.5px; transform: rotate(-45deg); }
+
+.menu-label {
+  display: none;
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+/* ── 커서: 마우스를 따라다니는 가는 원 (마우스가 있는 기기에서만) ── */
+
+.cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+
+  html.has-cursor .cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 1px solid var(--text);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10002;
+    opacity: 0;
+    transition: opacity 0.2s ease, width 0.2s ease, height 0.2s ease,
+                margin 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  html.has-cursor .cursor.visible {
+    opacity: 1;
+  }
+
+  /* 링크 위: 조금 커진다 */
+  html.has-cursor .cursor.hover {
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+  }
+
+  /* 인터뷰 페이지에서 누르고 있는 동안(밑줄 긋기): 초록 점 = 펜 끝 */
+  html.has-cursor .cursor.pen {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-color: rgb(130, 190, 80);
+    background-color: rgb(130, 190, 80);
+  }
+}
+
+
 /* ── 반응형 ── */
 
 /* 모바일·좁은 화면: 왼쪽 빈 여백을 없애고, 홈의 인터뷰 목록을 위로 올린다 */
@@ -563,16 +652,48 @@ main.mag {
     width: 100%;
   }
 
+  /* 에피소드 목록은 오른쪽 위 메뉴 버튼을 눌렀을 때만 덮개로 보인다 */
+  .menu-toggle {
+    display: block;
+  }
+
   .interview-sidebar {
-    order: -1;
+    position: fixed;
+    inset: 0;
     width: auto;
-    position: static;
-    padding-top: 0;
-    margin-bottom: 64px;
+    height: 100%;
+    align-self: stretch;
+    z-index: 10000;
+    padding: 76px var(--side-padding) 40px;
+    background: rgba(255, 255, 255, 0.97);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+  }
+
+  .menu-open .interview-sidebar {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease;
+  }
+
+  .menu-label {
+    display: block;
+  }
+
+  .interview-list {
+    text-align: right;
   }
 
   .interview-list a {
-    padding: 6px 0;
+    padding: 8px 0;
+  }
+
+  .interview-list .name {
+    font-size: 13px;
   }
 
   .about-body {

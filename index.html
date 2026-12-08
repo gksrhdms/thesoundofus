@@ -176,7 +176,11 @@
   </section>
 
   </div>
-  <div class="interview-sidebar">
+  <button class="menu-toggle" type="button" aria-label="에피소드 목록 열기" aria-expanded="false" aria-controls="interview-sidebar">
+    <span></span><span></span>
+  </button>
+  <div class="interview-sidebar" id="interview-sidebar">
+    <p class="menu-label">Episodes</p>
     <ul class="interview-list">
       <li><a href="interviews/ep1.html">ep1.오유빈</a></li>
     </ul>
@@ -497,6 +501,41 @@
   });
 })();
 </script>
+
+<script>
+// ── 모바일 메뉴: 오른쪽 위 버튼으로 에피소드 목록을 열고 닫는다 ──
+(function () {
+  var btn   = document.querySelector('.menu-toggle');
+  var panel = document.getElementById('interview-sidebar');
+  var root  = document.documentElement;
+
+  function setOpen(open) {
+    root.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? '에피소드 목록 닫기' : '에피소드 목록 열기');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  btn.addEventListener('click', function () {
+    setOpen(!root.classList.contains('menu-open'));
+  });
+
+  // 목록 바깥 빈 곳을 누르면 닫힘
+  panel.addEventListener('click', function (e) {
+    if (!e.target.closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setOpen(false);
+  });
+
+  // 화면이 넓어지면(PC 사이드바로 돌아가면) 열린 상태를 풀어 둔다
+  window.matchMedia('(max-width: 640px)').addEventListener('change', function (m) {
+    if (!m.matches) setOpen(false);
+  });
+})();
+</script>
+<script src="cursor.js"></script>
 
 </body>
 </html>
