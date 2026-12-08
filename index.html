@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=900, user-scalable=yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>부딪힘소리</title>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -383,9 +383,19 @@
 
     var elems  = Array.from(section.querySelectorAll('.m, .m-en, .code-block'));
     var bodies = elems.map(function (el) {
+      // 처음 위치(%)를 기억해 둔다 → 화면 크기가 바뀌면 다시 계산
+      if (el.dataset.left === undefined) {
+        el.dataset.left = el.style.left;
+        el.dataset.top  = el.style.top;
+      } else {
+        el.style.left = el.dataset.left;
+        el.style.top  = el.dataset.top;
+      }
       var er = el.getBoundingClientRect();
       var ox = er.left + window.scrollX - sL;
       var oy = er.top  + window.scrollY - sT;
+      // 좁은 화면(모바일)에서 오른쪽으로 넘치는 조각은 화면 안쪽으로 당긴다
+      if (ox + er.width > sW) ox = Math.max(0, sW - er.width);
       el.style.left = ox + 'px';
       el.style.top  = oy + 'px';
       return { el: el, ox: ox, oy: oy, x: ox, y: oy,
@@ -465,11 +475,25 @@
     requestAnimationFrame(loop);
   }
 
-  window.addEventListener('load', function () {
+  function initAll() {
+    groups = [];
     document.querySelectorAll('.manifesto, .manifesto-en').forEach(function (s) {
       groups.push(initGroup(s));
     });
+  }
+
+  window.addEventListener('load', function () {
+    initAll();
     loop();
+  });
+
+  // 폰을 돌리거나 창 너비가 바뀌면 배치를 다시 계산 (세로 스크롤로 인한 resize는 무시)
+  var lastW = window.innerWidth, resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(initAll, 150);
   });
 })();
 </script>

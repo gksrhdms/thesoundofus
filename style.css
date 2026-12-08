@@ -541,6 +541,55 @@ main.mag {
 
 /* ── 반응형 ── */
 
+/* 모바일·좁은 화면: 왼쪽 빈 여백을 없애고, 홈의 인터뷰 목록을 위로 올린다 */
+@media (max-width: 640px) {
+  .interview-left,
+  .about-left,
+  .list-left {
+    display: none;
+  }
+
+  .interview-layout,
+  .about-layout,
+  .list-layout {
+    gap: 0;
+  }
+
+  .home-wrapper {
+    flex-direction: column;
+  }
+
+  .manifesto-col {
+    width: 100%;
+  }
+
+  .interview-sidebar {
+    order: -1;
+    width: auto;
+    position: static;
+    padding-top: 0;
+    margin-bottom: 64px;
+  }
+
+  .interview-list a {
+    padding: 6px 0;
+  }
+
+  .about-body {
+    font-size: 12px;
+  }
+
+  /* 좁은 화면에선 코드가 문장과 겹치므로, 뒤에 깔린 배경층처럼 옅게 */
+  .code-block {
+    color: #c4c4c4;
+    z-index: 0;
+  }
+
+  .m-en {
+    z-index: 1;
+  }
+}
+
 @media (max-width: 480px) {
   :root {
     --side-padding: 20px;
